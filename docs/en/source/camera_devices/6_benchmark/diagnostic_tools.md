@@ -66,7 +66,7 @@ This CSV is mainly used to analyze continuity and latency for each image stream.
 
 ## topic_statistics_node
 
-`topic_statistics_node` uses ROS 2 topic statistics to collect image topic age and period statistics and writes `statistics.csv` in the current directory. The camera node must be running before using it.
+`topic_statistics_node` uses ROS 2 topic statistics to collect image topic age and period statistics and writes `statistics.csv` in the current directory. The package includes this tool only when built with an `rclcpp` version earlier than `33.2.0`. The camera node must be running before using it.
 
 ```bash
 ros2 run orbbec_camera topic_statistics_node \

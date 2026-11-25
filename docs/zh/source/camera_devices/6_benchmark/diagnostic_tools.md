@@ -66,7 +66,7 @@ CSV 中包含 SDK frame index、hardware frame number、sensor timestamp、devic
 
 ## topic_statistics_node
 
-`topic_statistics_node` 使用 ROS 2 topic statistics 统计图像 topic 的 age 和 period，并在当前目录生成 `statistics.csv`。使用前需要先启动相机节点。
+`topic_statistics_node` 使用 ROS 2 topic statistics 统计图像 topic 的 age 和 period，并在当前目录生成 `statistics.csv`。仅当构建时的 `rclcpp` 版本低于 `33.2.0` 时，软件包才提供此工具。使用前需要先启动相机节点。
 
 ```bash
 ros2 run orbbec_camera topic_statistics_node \
