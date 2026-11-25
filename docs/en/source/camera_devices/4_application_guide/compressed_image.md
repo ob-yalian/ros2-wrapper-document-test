@@ -9,7 +9,7 @@ Compressed image publishing is controlled by the following launch parameters:
 | Parameter | Default Value | Description |
 | --- | --- | --- |
 | `color.image_raw.enable_pub_plugins` | `["image_transport/compressed", "image_transport/raw", "image_transport/theora"]` | Color image publishing plugins. |
-| `depth.image_raw.enable_pub_plugins` | `["image_transport/compressedDepth", "image_transport/raw"]` | Depth image publishing plugins. |
+| `depth.image_raw.enable_pub_plugins` | `["image_transport/compressed", "image_transport/compressedDepth", "image_transport/raw"]` | Depth image publishing plugins. |
 | `left_ir.image_raw.enable_pub_plugins` | `["image_transport/compressed", "image_transport/raw", "image_transport/theora"]` | Left IR image publishing plugins. |
 | `right_ir.image_raw.enable_pub_plugins` | `["image_transport/compressed", "image_transport/raw", "image_transport/theora"]` | Right IR image publishing plugins. |
 
@@ -20,7 +20,7 @@ ros2 launch orbbec_camera gemini_330_series.launch.py \
 color.image_raw.enable_pub_plugins:='["image_transport/compressed", "image_transport/raw"]'
 ```
 
-If you only need raw images, keep only the `raw` plugin, for example:
+This example enables only the `raw` transport plugin for color images:
 
 ```bash
 ros2 launch orbbec_camera gemini_330_series.launch.py \
@@ -34,7 +34,7 @@ The default camera namespace is `/camera`. If you change `camera_name` when laun
 | Stream | Compressed Image Topic |
 | --- | --- |
 | Color image | `/camera/color/image_raw/compressed` |
-| Depth image | `/camera/depth/image_raw/compressedDepth` |
+| Depth image | `/camera/depth/image_raw/compressed` (PNG by default), `/camera/depth/image_raw/compressedDepth` |
 | Left IR image | `/camera/left_ir/image_raw/compressed` |
 | Right IR image | `/camera/right_ir/image_raw/compressed` |
 
