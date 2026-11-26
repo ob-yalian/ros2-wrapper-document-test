@@ -350,6 +350,8 @@
 
 ## IMU
 
+*   **`imu_max_frames_per_packet`**
+    *   设置 Gemini 330 系列的 IMU 每包帧数，需固件支持。默认值 `-1` 表示启动时沿用设备设置。启动或运行时可设为 `0`（自动）或 `1`～`9`（固定帧数）。
 *   **`enable_accel`** / **`enable_gyro`**
     *   启用加速度计/陀螺仪并输出其信息话题数据。
 *   **`enable_sync_output_accel_gyro`**

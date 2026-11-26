@@ -350,6 +350,8 @@ The following are the launch parameters available:
 
 ## IMU
 
+*   **`imu_max_frames_per_packet`**
+    *   IMU frames per packet on supported Gemini 330 series firmware. At startup, the default `-1` keeps the device setting. At startup or runtime, set `0` for automatic packing or `1`–`9` for a fixed count.
 *   **`enable_accel`** / **`enable_gyro`**
     *   Enable the Accelerometer/gyroscope and output its info topic data.
 *   **`enable_sync_output_accel_gyro`**
