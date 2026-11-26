@@ -340,7 +340,7 @@ The following are the launch parameters available:
     *   SDK JSON configuration export path. When set, the node exports the current device configuration to JSON after initialization. You can also export at runtime with the `/camera/export_config_json` service. See [Gemini 330 Series SDK JSON Usage Guide](../5_advanced_guide/configuration/sdk_json_config.md).
     *   Before export, the node syncs the current ROS2 sensor stream, point cloud, and HDR merge settings into the SDK `application_config` when the device supports it.
 *   **`frame_aggregate_mode`**
-    *   Set frame aggregate output mode. Optional values: `full_frame`, `color_frame`, `ANY`, `disable`.
+    *   Set frame aggregate output mode. Optional values: `full_frame` (all enabled streams required), `color_frame` (color frame required), `ANY` (partial frame sets allowed), `disable` (each stream outputs independently), `depth_ir_pair` (depth and IR or left IR), and `color_depth_pair` (color and depth). Enable both streams in the pair. Other streams publish independently.
     *   This parameter is case-insensitive. Use one of the valid values listed above.
 *   **`enable_d2c_viewer`**
     *   Publishes the D2C overlay image (for testing only). See [Aligning Depth to Color](../5_advanced_guide/configuration/align_depth_color.md) for examples.

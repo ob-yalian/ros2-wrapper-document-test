@@ -340,7 +340,7 @@
     *   SDK JSON 配置导出路径。设置后节点会在初始化完成后将当前设备配置导出为 JSON。也可以通过 `/camera/export_config_json` 服务运行时导出，使用方法参考 [Gemini 330 系列 SDK JSON 使用说明](../5_advanced_guide/configuration/sdk_json_config.md)。
     *   导出前会把当前 ROS2 参数中的传感器流、点云和 HDR 合并配置同步到 SDK `application_config`（设备支持时）。
 *   **`frame_aggregate_mode`**
-    *   设置帧聚合输出模式。可选值：`full_frame`、`color_frame`、`ANY`、`disable`。
+    *   设置帧聚合输出模式。可选值：`full_frame`（需包含所有已启用流的帧）、`color_frame`（需包含彩色帧）、`ANY`（允许输出不完整帧组）、`disable`（各流独立输出）、`depth_ir_pair`（深度与 IR 或左 IR）、`color_depth_pair`（彩色与深度）。配对模式需启用对应的两路流，其他流独立输出。
     *   该参数大小写不敏感；请使用上述有效值。
 *   **`enable_d2c_viewer`**
     *   发布D2C叠加图像（仅用于测试）。使用示例参考 [对齐深度到彩色](../5_advanced_guide/configuration/align_depth_color.md)。
