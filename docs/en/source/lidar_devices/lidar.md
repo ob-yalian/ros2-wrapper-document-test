@@ -105,6 +105,7 @@ ros2 run orbbec_camera list_camera_profile_mode_node
 
 The `lidar.launch.py` file contains default parameters for the driver. You can customize these settings by modifying the launch file or creating a custom configuration file. Key parameters include:
 
+- **dds_transport_policy**: With Fast DDS, `auto` (default) applies the bundled transport profile when no custom DDS or discovery configuration is present. Use `off` to keep the existing settings.
 - **device_type**: The type of device to launch. Optional values: `lidar`, `camera`. Setting this parameter to `lidar` launches the LiDAR device, setting it to `camera` launches the camera device.
 - **camera_name**: Launch node namespace.
 - **device_num**: Number of devices. This must be filled if you need to launch multiple devices.

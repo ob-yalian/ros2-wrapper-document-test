@@ -334,6 +334,8 @@
 *   **`load_config_json_file_path`**
     *   SDK JSON 配置导入路径。设置后节点会在初始化时调用 SDK 导入 JSON 配置。Gemini 330 系列可使用 `gemini_330_series_sdk_json.launch.py` 作为专用启动文件，使用方法参考 [Gemini 330 系列 SDK JSON 使用说明](../5_advanced_guide/configuration/sdk_json_config.md)。
     *   如果 JSON 中包含 `application_config`，节点会在对应 launch / YAML 参数未传入节点时同步其中的流开关、分辨率、帧率、格式、去畸变、点云、HDR 合并和设备级下采样配置。
+*   **`dds_transport_policy`**
+    *   使用 Fast DDS 时，默认值 `auto` 在未指定 DDS 或发现配置的情况下启用内置传输配置；`off` 沿用原有设置。
 *   **`export_config_json_file_path`**
     *   SDK JSON 配置导出路径。设置后节点会在初始化完成后将当前设备配置导出为 JSON。也可以通过 `/camera/export_config_json` 服务运行时导出，使用方法参考 [Gemini 330 系列 SDK JSON 使用说明](../5_advanced_guide/configuration/sdk_json_config.md)。
     *   导出前会把当前 ROS2 参数中的传感器流、点云和 HDR 合并配置同步到 SDK `application_config`（设备支持时）。

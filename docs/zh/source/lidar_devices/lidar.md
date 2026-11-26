@@ -105,6 +105,7 @@ ros2 run orbbec_camera list_camera_profile_mode_node
 
 `lidar.launch.py`文件包含驱动的默认参数。您可以通过修改启动文件或创建自定义配置文件来自定义这些设置。关键参数包括：
 
+- **dds_transport_policy**: 使用 Fast DDS 时，默认值 `auto` 在未指定 DDS 或发现配置的情况下启用内置传输配置；`off` 沿用原有设置。
 - **device_type**: 要启动的设备类型。可选值：`lidar`、`camera`。将此参数设置为 `lidar`启动激光雷达设备，设置为 `camera`启动摄像头设备。
 - **camera_name**: 启动节点命名空间。
 - **device_num**: 设备数量。如果需要启动多个设备，则必须填写此项。
