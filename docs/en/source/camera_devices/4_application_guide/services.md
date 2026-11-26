@@ -326,6 +326,15 @@ ros2 service call /camera/get_color_queue_stats std_srvs/srv/SetBool '{data: tru
 
 #### Device-Specific
 
+> **Gemini 435Le:** User ID, customer data and user calibration share storage. Writing any one replaces the previous contents.
+
+*   `/camera/get_user_id` & `/camera/set_user_id`
+    Read or set a persistent User ID (1–16 printable ASCII bytes).
+    ```bash
+    ros2 service call /camera/get_user_id orbbec_camera_msgs/srv/GetString '{}'
+    ros2 service call /camera/set_user_id orbbec_camera_msgs/srv/SetString '{data: "left"}'
+    ```
+    > **Supported Modules**: Gemini 435Le
 *   `/camera/write_customer_data` & `/camera/read_customer_data`
     ```bash
     ros2 service call /camera/write_customer_data orbbec_camera_msgs/srv/SetString '{data: "string"}'

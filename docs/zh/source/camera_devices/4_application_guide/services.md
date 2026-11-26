@@ -327,6 +327,15 @@ ros2 service call /camera/get_color_queue_stats std_srvs/srv/SetBool '{data: tru
 
 ### 特定设备
 
+> **Gemini 435Le：** User ID、客户数据和用户标定共用存储。写入任一项都会覆盖此前保存的内容。
+
+*   `/camera/get_user_id` & `/camera/set_user_id`
+    读取或设置 User ID（1～16 字节可打印 ASCII 字符），重启后保留。
+    ```bash
+    ros2 service call /camera/get_user_id orbbec_camera_msgs/srv/GetString '{}'
+    ros2 service call /camera/set_user_id orbbec_camera_msgs/srv/SetString '{data: "left"}'
+    ```
+    > **支持模组**：Gemini 435Le。
 *   `/camera/write_customer_data` & `/camera/read_customer_data`
     ```bash
     ros2 service call /camera/write_customer_data orbbec_camera_msgs/srv/SetString '{data: "string"}'
