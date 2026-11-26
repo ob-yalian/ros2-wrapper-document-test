@@ -105,7 +105,7 @@ The following topics publish stream-to-stream extrinsics with type `orbbec_camer
 
 *   `/camera/device_status`
     *   Reports the current camera device status. The message type is `orbbec_camera_msgs/msg/DeviceStatus`.
-    *   The message contains the device online status, connection type, and calibration status, plus a `streams` array. Each entry includes `topic_name`, `has_subscribers`, `publish_rate_hz`, and `delay_ms_avg`; the status is published at 1 Hz.
+    *   The message contains the device online status, connection type, and calibration status, plus a `streams` array. Each entry includes `topic_name`, `has_subscribers`, `publish_rate_hz`, and `delay_ms_avg`; the publication period is set by `device_status_period` (default 1 second).
 
 *   `/camera/depth_filters/status`
     *   Reports the structured status of the depth sensor's post-processing filters. The type is `orbbec_camera_msgs/msg/DepthFiltersStatus`.

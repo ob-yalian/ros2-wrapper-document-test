@@ -319,6 +319,8 @@
   * SDK 日志文件名。为空时，日志默认以节点启动时间命名，格式为 `OrbbecSDK_<YYYYMMDD_HHMMSS>.log`；指定后，实际路径为 `~/.ros/Log/<camera_name>/<log_file_name>`。
 *   **`enable_firmware_log`**
     *   启用固件日志。该开关与 `enable_heartbeat` 解耦，适合在需要抓取固件日志时单独开启。
+*   **`device_status_period`**
+    *   设置 `/camera/device_status` 的发布周期，单位为秒，默认 `1.0`。启动时设为 `0.0` 可关闭状态发布和数据流统计。
 *   **`diagnostic_period`**
     *   诊断周期（秒）。
 *   **`enable_heartbeat`**

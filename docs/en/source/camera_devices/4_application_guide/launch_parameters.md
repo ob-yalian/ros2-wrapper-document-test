@@ -319,6 +319,8 @@ The following are the launch parameters available:
   * SDK log file name. When empty, the log file is named after the node startup time in the format `OrbbecSDK_<YYYYMMDD_HHMMSS>.log`. When specified, the resulting path is `~/.ros/Log/<camera_name>/<log_file_name>`.
 * **`enable_firmware_log`**
   * Enable firmware logging. This switch is independent from `enable_heartbeat` and can be enabled only when firmware logs are needed.
+* **`device_status_period`**
+    *   Publication period for `/camera/device_status` in seconds (default `1.0`). Set `0.0` at startup to disable status publication and stream statistics.
 * **`diagnostic_period`**
   * Diagnostic period in seconds.
 * **`enable_heartbeat`**
