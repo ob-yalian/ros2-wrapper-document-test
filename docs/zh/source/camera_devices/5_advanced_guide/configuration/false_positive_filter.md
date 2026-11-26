@@ -147,7 +147,14 @@ ros2 topic echo /camera/depth_filters/status
 
 ## 运行时调整鬼影滤波参数
 
-鬼影滤波参数较多，运行时调参时推荐使用 `filter_config`，按参数名称设置。
+使用 `ros2 param list` 查看设备支持的鬼影滤波参数。例如，设置边缘渗漏检测区域的 X 轴最小比例：
+
+```bash
+ros2 param list /camera/camera | grep false_positive_filter
+ros2 param set /camera/camera false_positive_filter_edge_bleed_roi_min_x_ratio 0.0
+```
+
+如需一次设置多个参数，可通过服务的 `filter_config` 传入。
 
 ### 部分参数示例
 

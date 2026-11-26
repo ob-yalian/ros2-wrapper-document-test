@@ -147,7 +147,14 @@ Notes:
 
 ## Tune Filter Parameters at Runtime
 
-The false positive filter has many parameters. When tuning them at runtime, use `filter_config` and set parameters by name.
+Use `ros2 param list` to find supported filter parameters. For example, to set the minimum X ratio of the edge bleed ROI:
+
+```bash
+ros2 param list /camera/camera | grep false_positive_filter
+ros2 param set /camera/camera false_positive_filter_edge_bleed_roi_min_x_ratio 0.0
+```
+
+To set several parameters in one service call, use `filter_config`.
 
 ### Partial Parameter Example
 
