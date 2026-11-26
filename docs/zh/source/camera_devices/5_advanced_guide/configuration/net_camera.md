@@ -10,7 +10,7 @@
 
 网络设备设置：`enumerate_net_device` 设置为 true，将自动枚举网络设备。
 
-如果您不想自动枚举网络设备，可以将 `enumerate_net_device` 设置为 false，将 `net_device_ip` 设置为设备的 IP 地址，并将 `net_device_port` 设置为默认值 8090。
+如果您不想自动枚举网络设备，可以将 `enumerate_net_device` 设置为 false，将 `net_device_ip` 设置为设备的 IP 地址，并将 `net_device_port` 设置为设备端口（通常为 8090）。
 
 * `enumerate_net_device`：启用自动枚举网络设备。
 * `net_device_ip`：设置网络设备的 IP 地址。

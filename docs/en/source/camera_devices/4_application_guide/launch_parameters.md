@@ -225,7 +225,7 @@ The following are the launch parameters available:
 * **`enumerate_net_device`**
   * Enable automatically enumerate network devices. See [net camera](../5_advanced_guide/configuration/net_camera.md) for network camera startup, specified IP startup, and Force IP configuration.
 * **`net_device_ip`** / **`net_device_port`**
-  * Set net device's IP address and port (usually `8090`). See [net camera](../5_advanced_guide/configuration/net_camera.md) for network camera startup, specified IP startup, and Force IP configuration.
+  * When specifying a network device, set the IP address and port together (port `1`–`65535`, usually `8090`). See [net camera](../5_advanced_guide/configuration/net_camera.md) for network camera startup, specified IP startup, and Force IP configuration.
 * **`force_ip_enable`**
   * Enable the Force IP function.
 * **`force_ip_mac`**

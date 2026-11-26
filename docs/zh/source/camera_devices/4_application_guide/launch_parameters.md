@@ -226,7 +226,7 @@
 * **`enumerate_net_device`**
   * 启用自动枚举网络设备。网络相机启动、指定 IP 和 Force IP 配置参考 [网络相机](../5_advanced_guide/configuration/net_camera.md)。
 * **`net_device_ip`** / **`net_device_port`**
-  * 设置网络设备的IP地址和端口（通常为 `8090`）。网络相机启动、指定 IP 和 Force IP 配置参考 [网络相机](../5_advanced_guide/configuration/net_camera.md)。
+  * 指定网络设备时，需同时设置 IP 地址和端口（`1`～`65535`，通常为 `8090`）。网络相机启动、指定 IP 和 Force IP 配置参考 [网络相机](../5_advanced_guide/configuration/net_camera.md)。
 * **`force_ip_enable`**
   * 启用强制IP功能。
 * **`force_ip_mac`**

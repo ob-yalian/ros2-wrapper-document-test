@@ -10,7 +10,7 @@ You can find example usage code in the [example](https://github.com/orbbec/Orbbe
 
 Network device settings: `enumerate_net_device` is set to true, which will automatically enumerate network devices.
 
-If you do not want to automatically enumerate network devices,you can set `enumerate_net_device` to false, `net_device_ip` to the device's IP address, and `net_device_port` to the default value of 8090.
+If you do not want to automatically enumerate network devices,you can set `enumerate_net_device` to false, `net_device_ip` to the device's IP address, and `net_device_port` to the device port (usually 8090).
 
 * `enumerate_net_device` : Enable automatically enumerate network devices.
 * `net_device_ip` : Setting net device's IP address.
