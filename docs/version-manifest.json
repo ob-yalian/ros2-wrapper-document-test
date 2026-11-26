@@ -10,6 +10,13 @@
       "is_latest": true
     },
     {
+      "slug": "v2.10.7",
+      "label": "v2.10.7",
+      "ref": "refs/tags/docs/v2.10.7",
+      "published": true,
+      "is_latest": false
+    },
+    {
       "slug": "v2.10.6",
       "label": "v2.10.6",
       "ref": "refs/tags/docs/v2.10.6",
