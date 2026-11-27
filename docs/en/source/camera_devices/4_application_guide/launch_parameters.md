@@ -40,8 +40,6 @@ Launch parameters can be modified in two ways:
 
    If you use `--symlink-install`, restarting the launch file is usually enough. If you installed with apt/deb, it is not recommended to edit files in the system installation directory directly. Prefer command-line parameter overrides, or copy the launch file and maintain your own launch configuration.
 
-The following are the launch parameters available:
-
 > Device launch files may assign different values to the same parameter. Check the launch file or YAML configuration for your device. For some parameters, an empty value or `-1` means that the node does not actively change the device's current value; see each parameter's description for details.
 
 ## Adjust camera parameters at runtime
