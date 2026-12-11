@@ -35,6 +35,9 @@
     ros2 service call /camera/set_color_ae_roi orbbec_camera_msgs/srv/SetArrays '{data_param: [0,1279,0,719]}'
     ```
 
+*   `/camera/toggle_left_color`、`/camera/toggle_right_color`
+    *   使用 `std_srvs/srv/SetBool` 启停对应彩色流。若要关闭的彩色流用于对齐和深度计算，请先关闭对齐和深度输出。
+
 #### 深度流
 *   `/camera/toggle_depth`
     ```bash
@@ -136,7 +139,7 @@ ros2 service call /camera/get_color_queue_stats std_srvs/srv/SetBool '{data: tru
 
 *   `/camera/set_image_registration_mode`
 
-    运行时切换深度和彩色图像对齐模式。可选值为 `OFF`、`HW_D2C`、`SW_D2C` 和 `SW_C2D`，大小写不敏感。除 `OFF` 外，彩色流和深度流必须同时启用。切换时节点会自动重启数据流；失败时会恢复原对齐模式。
+    运行时切换深度和彩色图像对齐模式。可选值为 `OFF`、`HW_D2C`、`SW_D2C` 和 `SW_C2D`，大小写不敏感。除 `OFF` 外，彩色流和深度流必须同时启用。切换时节点会自动重启数据流。失败时会尝试恢复原对齐模式。P257G 的对齐模式为 `SW_D2C` 和 `SW_C2D`，需要左彩色流和距离深度输出。
 
     ```bash
     ros2 service call /camera/set_image_registration_mode orbbec_camera_msgs/srv/SetString "{data: HW_D2C}"

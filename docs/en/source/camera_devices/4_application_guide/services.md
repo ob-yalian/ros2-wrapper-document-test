@@ -35,6 +35,9 @@
     ros2 service call /camera/set_color_ae_roi orbbec_camera_msgs/srv/SetArrays '{data_param: [0,1279,0,719]}'
     ```
 
+*   `/camera/toggle_left_color`, `/camera/toggle_right_color`
+    *   Use `std_srvs/srv/SetBool` to enable or disable the corresponding color stream. If that stream is used for alignment and depth calculation, turn off alignment and depth output first.
+
 #### Depth Stream
 *   `/camera/toggle_depth`
     ```bash
@@ -136,7 +139,7 @@ ros2 service call /camera/get_color_queue_stats std_srvs/srv/SetBool '{data: tru
 
 *   `/camera/set_image_registration_mode`
 
-    Switch depth-color image registration at runtime. Valid values are `OFF`, `HW_D2C`, `SW_D2C`, and `SW_C2D`, case-insensitive. Both color and depth streams must be enabled for every mode except `OFF`. The node restarts streams automatically and restores the previous mode if the switch fails.
+    Switch depth-color image registration at runtime. Valid values are `OFF`, `HW_D2C`, `SW_D2C`, and `SW_C2D`, case-insensitive. Both color and depth streams must be enabled for every mode except `OFF`. The node restarts streams during the switch and attempts to restore the previous mode if the switch fails. The P257G supports `SW_D2C` and `SW_C2D` with left color and metric depth.
 
     ```bash
     ros2 service call /camera/set_image_registration_mode orbbec_camera_msgs/srv/SetString "{data: HW_D2C}"
