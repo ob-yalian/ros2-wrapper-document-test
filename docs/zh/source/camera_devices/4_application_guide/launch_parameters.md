@@ -251,13 +251,13 @@
 | `enable_confidence` | 启用设备原生置信度输出，需要同时启用深度流。 |
 | `confidence_threshold` | 设置原生置信度阈值，范围为 `0–255`，`-1` 沿用 SDK 设置。 |
 
-模型、校正模式和置信度阈值在启动时设置。P257G 启用深度时，已启用的左右彩色流应使用相同的分辨率、帧率和格式，彩色与深度帧率应一致。
+模型、校正模式和置信度阈值在启动时设置。设备要求双目彩色同步时，请为已启用的左右彩色流选择相同的分辨率、帧率和格式。彩色与深度同时开启时，请选择设备支持的档位组合。
 
 ### 视差
 
 *   **`disparity_to_depth_mode`**
     *   支持的模式因设备而异。`HW` 和 `SW` 分别使用硬件和软件转换，`disable` 关闭转换。参数值大小写不敏感。
-    *   P257G 支持 `SW` 和 `disable`，留空沿用 SDK 设置。距离深度与原始视差的话题见 [可用话题](topics.md)。
+    *   根据设备支持选择转换模式。launch 支持空值时，留空沿用 SDK 设置。距离深度与原始视差的话题见 [可用话题](topics.md)。
 
 *   **`disparity_range_mode`**、**`disparity_search_offset`**、**`disparity_offset_config`**
     *   视差搜索偏移参数。用于 [视差搜索偏移](../5_advanced_guide/configuration/disparity_search_offset.md)。

@@ -22,7 +22,7 @@
 *   `/camera/right_color/image_raw`
     *   右彩色流的 ROS 图像数据。
 
-左右彩色流分别使用 `left_color` 和 `right_color` 下的 `camera_info` 和 `metadata` 话题，后者取决于设备支持。当输入为 `RAW10`（`RW10`）时，ROS 图像使用 `mono8` 编码。P257G 使用 RAW10 时，请关闭软件对齐和彩色点云。
+左右彩色流分别使用 `left_color` 和 `right_color` 下的 `camera_info` 和 `metadata` 话题，后者取决于设备支持。对于 Wrapper 支持的 RAW10（`RW10`）输入，ROS 图像编码为 `mono8`。使用对齐或彩色点云时，请选择设备支持的彩色输入格式。
 
 *   `/camera/depth/image_raw`
     *   深度流的原始图像数据。
@@ -35,9 +35,9 @@
     *   软件对齐前的深度图像。
     *   **条件：** 仅在 `depth_registration` 为 `true`、`align_mode` 为 `SW` 且对齐目标为 `COLOR`（SW D2C）时发布；SW C2D 和硬件对齐时不发布。
 *   `/camera/disparity/image_raw`
-    *   支持原始视差输出的设备在 `disparity_to_depth_mode:=disable` 时，通过该话题发布 `16UC1` 原始视差。距离深度使用 `/camera/depth/image_raw`。原始视差模式会关闭图像对齐和点云输出。视差模式下，相机信息和可用的元数据分别发布到 `disparity/camera_info` 和 `disparity/metadata`。
+    *   支持独立视差话题的设备在 `disparity_to_depth_mode:=disable` 时，通过该话题发布 `16UC1` 原始视差。距离深度使用 `/camera/depth/image_raw`。原始视差模式会关闭图像对齐和点云输出。视差模式下，相机信息和可用的元数据分别发布到 `disparity/camera_info` 和 `disparity/metadata`。
 *   `/camera/confidence/image_raw`
-    *   发布设备原生或 `EnhancedDepthFilter` 生成的置信度图像。原生输出需要同时启用深度和 `enable_confidence`，P257G 的原生输出为 `mono8`。增强深度置信度根据帧格式编码为 `mono8` 或 `mono16`。该话题有订阅者时发布图像。
+    *   发布设备原生或 `EnhancedDepthFilter` 生成的置信度图像。原生输出需要同时启用深度和 `enable_confidence`。`Y8` 置信度帧发布为 `mono8`，`Y16` 发布为 `mono16`。该话题有订阅者时发布图像。
 *   `/camera/ir/image_raw`
     *   红外（IR）流的原始图像数据。
 *   `/camera/ir/camera_info`

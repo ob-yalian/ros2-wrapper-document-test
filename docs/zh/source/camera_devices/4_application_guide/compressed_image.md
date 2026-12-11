@@ -40,7 +40,7 @@ color.image_raw.enable_pub_plugins:='["image_transport/raw"]'
 | 左红外图像 | `/camera/left_ir/image_raw/compressed` |
 | 右红外图像 | `/camera/right_ir/image_raw/compressed` |
 
-P257G 的左右彩色压缩图像使用 `/compressed`。`compressedDepth` 用于深度图像。
+订阅压缩彩色图像时使用对应流的 `/compressed` 话题。`compressedDepth` 用于深度图像。
 
 查看压缩彩色图像消息：
 

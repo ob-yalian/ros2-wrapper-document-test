@@ -250,13 +250,13 @@ Availability depends on the device and its launch file.
 | `enable_confidence` | Enable native confidence output. Enable the depth stream as well. |
 | `confidence_threshold` | Set the native confidence threshold from `0` to `255`. Use `-1` to keep the SDK setting. |
 
-Set the stereo model, rectification mode, and confidence threshold at startup. When depth is enabled on the P257G, use matching resolution, frame rate, and format for enabled left and right color streams. Match the color and depth frame rates.
+Set the stereo model, rectification mode, and confidence threshold at startup. If the device requires synchronized stereo color settings, use matching resolution, frame rate, and format for the enabled left and right streams. When using color and depth together, choose a profile combination supported by the device.
 
 ### Disparity
 
 *   **`disparity_to_depth_mode`**
     *   Available modes vary by device. `HW` and `SW` select hardware and software conversion respectively. `disable` turns conversion off. Values are case-insensitive.
-    *   The P257G accepts `SW` and `disable`, or an empty value to keep the SDK setting. See [Available topics](topics.md) for the metric depth and raw disparity topics.
+    *   Choose a mode supported by your device. If the launch file accepts an empty value, leave it empty to keep the SDK setting. See [Available topics](topics.md) for the metric depth and raw disparity topics.
 
 *   **`disparity_range_mode`**, **`disparity_search_offset`**, **`disparity_offset_config`**
     *   Parameters for disparity search offset. Used for [disparity search offset](../5_advanced_guide/configuration/disparity_search_offset.md).

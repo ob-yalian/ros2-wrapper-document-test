@@ -40,7 +40,7 @@ The default camera namespace is `/camera`. If you change `camera_name` when laun
 | Left IR image | `/camera/left_ir/image_raw/compressed` |
 | Right IR image | `/camera/right_ir/image_raw/compressed` |
 
-The P257G uses `/compressed` for left and right color images. `compressedDepth` is a depth image transport.
+To subscribe to compressed color images, use the stream’s `/compressed` topic. Use `compressedDepth` for depth images.
 
 View compressed color image messages:
 

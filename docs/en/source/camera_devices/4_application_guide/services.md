@@ -139,7 +139,7 @@ ros2 service call /camera/get_color_queue_stats std_srvs/srv/SetBool '{data: tru
 
 *   `/camera/set_image_registration_mode`
 
-    Switch depth-color image registration at runtime. Valid values are `OFF`, `HW_D2C`, `SW_D2C`, and `SW_C2D`, case-insensitive. Both color and depth streams must be enabled for every mode except `OFF`. The node restarts streams during the switch and attempts to restore the previous mode if the switch fails. The P257G supports `SW_D2C` and `SW_C2D` with left color and metric depth.
+    Switch depth-color image registration at runtime. Valid values are `OFF`, `HW_D2C`, `SW_D2C`, and `SW_C2D`, case-insensitive. Choose an alignment mode supported by your device. Enable the reference color stream and metric depth output before enabling alignment. The node restarts streams during the switch and attempts to restore the previous mode if the switch fails.
 
     ```bash
     ros2 service call /camera/set_image_registration_mode orbbec_camera_msgs/srv/SetString "{data: HW_D2C}"
