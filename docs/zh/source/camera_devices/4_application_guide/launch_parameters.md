@@ -61,12 +61,12 @@
     ```
 * **`preset_resolution_config`**
     * 摄像头设备的预设分辨率配置。格式："width,height,ir_decimation_factor,depth_decimation_factor"。例如："1280,720,4,4"。留空禁用。
-*   **`[color|depth|left_ir|right_ir|ir]_[width|height|fps|format]`**
-    *   传感器流的分辨率和帧率。
+*   **`[color|left_color|right_color|depth|left_ir|right_ir|ir]_[width|height|fps|format]`**
+    *   设置对应流的分辨率、帧率和格式。双目彩色流分别通过 `left_color_*` 和 `right_color_*` 配置，例如 `left_color_format` 和 `right_color_format`。
     *   Femto Mega / Femto Bolt 的深度 NFOV、WFOV 模式通过深度和 IR 分辨率组合配置，参考 [深度 NFOV 和 WFOV 模式配置](../5_advanced_guide/configuration/configuration_of_depth_NFOV_and_WFOV_modes.md)。
     *   如需降低 CPU 使用率，可参考 [降低 CPU 使用率](../5_advanced_guide/performance/lower_cpu_usage.md) 中的 `color_format` 建议。
-*   **`enable_[color|depth|left_ir|right_ir|ir]`**
-    *   启用或关闭对应图像流。
+*   **`enable_[color|left_color|right_color|depth|left_ir|right_ir|ir]`**
+    *   启用或关闭对应图像流。双目彩色开关为 `enable_left_color` 和 `enable_right_color`。
 
 > **Gemini 301 系列限制：** 启用且 FPS 大于 `0` 的所有图像流必须使用相同的 FPS。节点启动和通过 `/camera/set_stream_profile` 运行时切换 profile 时都会校验此限制。
 
@@ -96,6 +96,8 @@
     *   `qos_history` 支持 `DEFAULT`、`KEEP_LAST` 和 `KEEP_ALL`（大小写不敏感）；`DEFAULT` 表示沿用 `[stream]_qos` 的 History 策略。`qos_depth` 设置为 `-1` 时沿用基础 QoS 的 Depth；设置为正数时覆盖该值。
 * **`color.image_raw.enable_pub_plugins`**
   * 启用彩色图像传输插件。具体启用列表由设备 launch 文件决定。压缩图像订阅方法参考 [压缩图像](compressed_image.md)。
+* **`left_color.image_raw.enable_pub_plugins`**、**`right_color.image_raw.enable_pub_plugins`**
+  * 分别设置左右彩色流的图像传输插件。参见 [压缩图像](compressed_image.md)。
 * **`depth.image_raw.enable_pub_plugins`**
   * 启用深度图像传输插件。具体启用列表由设备 launch 文件决定。压缩图像订阅方法参考 [压缩图像](compressed_image.md)。
 * **`left_ir.image_raw.enable_pub_plugins`**
@@ -238,10 +240,25 @@
 * **`force_ip_gateway`**
   * 静态IP的网关地址。
 
+### 双目深度与置信度
+
+以下参数的可用性取决于设备和 launch 文件。
+
+| 参数 | 可选值与行为 |
+| --- | --- |
+| `stereo_model_type` | 选择立体深度模型，支持 `small`、`medium`、`large`。留空沿用 SDK 设置。 |
+| `stereo_rectify_mode` | 选择双目校正模式，支持 `crop`、`preserve`。留空沿用 SDK 设置。 |
+| `enable_confidence` | 启用设备原生置信度输出，需要同时启用深度流。 |
+| `confidence_threshold` | 设置原生置信度阈值，范围为 `0–255`，`-1` 沿用 SDK 设置。 |
+
+模型、校正模式和置信度阈值在启动时设置。P257G 启用深度时，已启用的左右彩色流应使用相同的分辨率、帧率和格式，彩色与深度帧率应一致。
+
 ### 视差
+
 *   **`disparity_to_depth_mode`**
-    *   `HW`：使用硬件视差到深度转换。`SW`：使用软件视差到深度转换。也可以设置为 `disable` 关闭。
-    *   该参数大小写不敏感；请使用上述有效值。
+    *   支持的模式因设备而异。`HW` 和 `SW` 分别使用硬件和软件转换，`disable` 关闭转换。参数值大小写不敏感。
+    *   P257G 支持 `SW` 和 `disable`，留空沿用 SDK 设置。距离深度与原始视差的话题见 [可用话题](topics.md)。
+
 *   **`disparity_range_mode`**、**`disparity_search_offset`**、**`disparity_offset_config`**
     *   视差搜索偏移参数。用于 [视差搜索偏移](../5_advanced_guide/configuration/disparity_search_offset.md)。
 

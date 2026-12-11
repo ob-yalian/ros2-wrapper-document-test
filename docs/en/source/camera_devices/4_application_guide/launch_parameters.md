@@ -61,12 +61,12 @@ The following are the launch parameters available:
     ```
 * **`preset_resolution_config`**
   * Preset resolution configuration for the camera device. Format: "width,height,ir_decimation_factor,depth_decimation_factor". Example: "1280,720,4,4". Leave empty to disable.
-*   **`[color|depth|left_ir|right_ir|ir]_[width|height|fps|format]`**
-    *   The resolution and frame rate of the sensor stream.
+*   **`[color|left_color|right_color|depth|left_ir|right_ir|ir]_[width|height|fps|format]`**
+    *   Set the resolution, frame rate, and format for the stream. Use `left_color_*` and `right_color_*` for stereo color streams, including `left_color_format` and `right_color_format`.
     *   For Femto Mega / Femto Bolt, depth NFOV and WFOV modes are configured by combining depth and IR resolutions. See [Configuration of depth NFOV and WFOV modes](../5_advanced_guide/configuration/configuration_of_depth_NFOV_and_WFOV_modes.md).
     *   For lower CPU usage, see the `color_format` recommendations in [Lower CPU Usage](../5_advanced_guide/performance/lower_cpu_usage.md).
-*   **`enable_[color|depth|left_ir|right_ir|ir]`**
-    *   Enable or disable the corresponding image stream.
+*   **`enable_[color|left_color|right_color|depth|left_ir|right_ir|ir]`**
+    *   Enable or disable the corresponding image stream. For stereo color, use `enable_left_color` and `enable_right_color`.
 
 > **Gemini 301 series limitation:** All enabled image streams with an FPS greater than `0` must use the same FPS. The node validates this requirement at startup and when profiles are switched at runtime through `/camera/set_stream_profile`.
 
@@ -96,6 +96,8 @@ The following are the launch parameters available:
     *   `qos_history` accepts `DEFAULT`, `KEEP_LAST`, or `KEEP_ALL` (case-insensitive); `DEFAULT` keeps the history policy from `[stream]_qos`. Set `qos_depth` to `-1` to keep the base QoS depth, or to a positive value to override it.
 * **`color.image_raw.enable_pub_plugins`**
   * Enable Color image transport plugins. The enabled list is determined by the device launch file. See [Compressed Image](compressed_image.md) for subscribing to compressed images.
+* **`left_color.image_raw.enable_pub_plugins`**, **`right_color.image_raw.enable_pub_plugins`**
+  * Set the image transport plugins for the left and right color streams. See [Compressed Image](compressed_image.md).
 * **`depth.image_raw.enable_pub_plugins`**
   * Enable Depth image transport plugins. The enabled list is determined by the device launch file. See [Compressed Image](compressed_image.md) for subscribing to compressed images.
 * **`left_ir.image_raw.enable_pub_plugins`**
@@ -237,10 +239,25 @@ The following are the launch parameters available:
 * **`force_ip_gateway`**
   * Gateway address for the static IP.
 
+### Stereo Depth and Confidence
+
+Availability depends on the device and its launch file.
+
+| Parameter | Values and behavior |
+| --- | --- |
+| `stereo_model_type` | Select `small`, `medium`, or `large`. Leave empty to keep the SDK setting. |
+| `stereo_rectify_mode` | Select `crop` or `preserve`. Leave empty to keep the SDK setting. |
+| `enable_confidence` | Enable native confidence output. Enable the depth stream as well. |
+| `confidence_threshold` | Set the native confidence threshold from `0` to `255`. Use `-1` to keep the SDK setting. |
+
+Set the stereo model, rectification mode, and confidence threshold at startup. When depth is enabled on the P257G, use matching resolution, frame rate, and format for enabled left and right color streams. Match the color and depth frame rates.
+
 ### Disparity
+
 *   **`disparity_to_depth_mode`**
-    *   `HW`: use hardware disparity to depth conversion. `SW`: use software disparity to depth conversion. Use `disable` to turn it off.
-    *   This parameter is case-insensitive. Use one of the valid values listed above.
+    *   Available modes vary by device. `HW` and `SW` select hardware and software conversion respectively. `disable` turns conversion off. Values are case-insensitive.
+    *   The P257G accepts `SW` and `disable`, or an empty value to keep the SDK setting. See [Available topics](topics.md) for the metric depth and raw disparity topics.
+
 *   **`disparity_range_mode`**, **`disparity_search_offset`**, **`disparity_offset_config`**
     *   Parameters for disparity search offset. Used for [disparity search offset](../5_advanced_guide/configuration/disparity_search_offset.md).
 
