@@ -10,6 +10,7 @@ OrbbecSDK ROS2 支持通过 `image_transport` 发布压缩图像话题。常用�
 | --- | --- | --- |
 | `color.image_raw.enable_pub_plugins` | `["image_transport/compressed", "image_transport/raw", "image_transport/theora"]` | 彩色图像发布插件。 |
 | `depth.image_raw.enable_pub_plugins` | `["image_transport/compressed", "image_transport/compressedDepth", "image_transport/raw"]` | 深度图像发布插件。 |
+| `left_color.image_raw.enable_pub_plugins`、`right_color.image_raw.enable_pub_plugins` | 由 launch 和已安装的插件决定 | 分别配置左右彩色图像传输插件。 |
 | `left_ir.image_raw.enable_pub_plugins` | `["image_transport/compressed", "image_transport/raw", "image_transport/theora"]` | 左红外图像发布插件。 |
 | `right_ir.image_raw.enable_pub_plugins` | `["image_transport/compressed", "image_transport/raw", "image_transport/theora"]` | 右红外图像发布插件。 |
 
@@ -34,9 +35,12 @@ color.image_raw.enable_pub_plugins:='["image_transport/raw"]'
 | 数据流 | 压缩图像话题 |
 | --- | --- |
 | 彩色图像 | `/camera/color/image_raw/compressed` |
+| 左右彩色图像 | `/camera/left_color/image_raw/compressed`、`/camera/right_color/image_raw/compressed` |
 | 深度图像 | `/camera/depth/image_raw/compressed`（默认 PNG）、`/camera/depth/image_raw/compressedDepth` |
 | 左红外图像 | `/camera/left_ir/image_raw/compressed` |
 | 右红外图像 | `/camera/right_ir/image_raw/compressed` |
+
+P257G 的左右彩色压缩图像使用 `/compressed`。`compressedDepth` 用于深度图像。
 
 查看压缩彩色图像消息：
 

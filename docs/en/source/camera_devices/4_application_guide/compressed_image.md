@@ -10,6 +10,7 @@ Compressed image publishing is controlled by the following launch parameters:
 | --- | --- | --- |
 | `color.image_raw.enable_pub_plugins` | `["image_transport/compressed", "image_transport/raw", "image_transport/theora"]` | Color image publishing plugins. |
 | `depth.image_raw.enable_pub_plugins` | `["image_transport/compressed", "image_transport/compressedDepth", "image_transport/raw"]` | Depth image publishing plugins. |
+| `left_color.image_raw.enable_pub_plugins`, `right_color.image_raw.enable_pub_plugins` | Depends on the launch file and installed plugins | Set the image transport plugins for the left and right color streams. |
 | `left_ir.image_raw.enable_pub_plugins` | `["image_transport/compressed", "image_transport/raw", "image_transport/theora"]` | Left IR image publishing plugins. |
 | `right_ir.image_raw.enable_pub_plugins` | `["image_transport/compressed", "image_transport/raw", "image_transport/theora"]` | Right IR image publishing plugins. |
 
@@ -34,9 +35,12 @@ The default camera namespace is `/camera`. If you change `camera_name` when laun
 | Stream | Compressed Image Topic |
 | --- | --- |
 | Color image | `/camera/color/image_raw/compressed` |
+| Left and right color images | `/camera/left_color/image_raw/compressed`, `/camera/right_color/image_raw/compressed` |
 | Depth image | `/camera/depth/image_raw/compressed` (PNG by default), `/camera/depth/image_raw/compressedDepth` |
 | Left IR image | `/camera/left_ir/image_raw/compressed` |
 | Right IR image | `/camera/right_ir/image_raw/compressed` |
+
+The P257G uses `/compressed` for left and right color images. `compressedDepth` is a depth image transport.
 
 View compressed color image messages:
 
