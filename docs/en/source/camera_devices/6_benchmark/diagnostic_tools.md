@@ -12,6 +12,8 @@ enable_frame_drop_log:=true \
 frame_timestamp_csv_file:=/tmp/frame_timestamp.csv
 ```
 
+With timestamp logging enabled, the node writes native or enhanced depth confidence frames to `<stem>_confidence.csv`, for example `/tmp/frame_timestamp_confidence.csv`. Frame arrival times are recorded even when the ROS image topic has no subscribers.
+
 The CSV contains SDK frame index, hardware frame number, sensor timestamp, device/global/system timestamp, steady arrival/publish delta, ROS publish duration, and SDK delay fields.
 
 ### CSV Rotation
@@ -20,7 +22,7 @@ Each CSV file contains at most `1,024,575` frame rows plus the header. When the 
 
 ### Field Description
 
-The CSV contains groups of identically structured fields for each image stream. In synchronized records, the `color` and `depth` groups use the `color_` and `depth_` prefixes; standalone records also use prefixes such as `left_color_`, `right_color_`, `left_ir_`, and `right_ir_`. The groups have identical definitions and differ only in data source.
+The CSV contains groups of identically structured fields for each image stream. In synchronized records, the `color` and `depth` groups use the `color_` and `depth_` prefixes; standalone records also use prefixes such as `left_color_`, `right_color_`, `left_ir_`, `right_ir_`, and `confidence_`. The groups have identical definitions and differ only in data source.
 
 | Field suffix | Description | Unit / Notes |
 | --- | --- | --- |

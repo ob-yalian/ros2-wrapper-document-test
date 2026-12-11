@@ -12,6 +12,8 @@ enable_frame_drop_log:=true \
 frame_timestamp_csv_file:=/tmp/frame_timestamp.csv
 ```
 
+启用时间戳记录后，收到设备原生或增强深度生成的置信度帧时，节点会写入 `<stem>_confidence.csv`，例如 `/tmp/frame_timestamp_confidence.csv`。没有 ROS 图像订阅者时也会记录帧接收时间。
+
 CSV 中包含 SDK frame index、hardware frame number、sensor timestamp、device/global/system timestamp、steady arrival/publish delta、ROS 发布耗时以及 SDK delay 等字段。
 
 ### CSV 分片
@@ -20,7 +22,7 @@ CSV 中包含 SDK frame index、hardware frame number、sensor timestamp、devic
 
 ### 字段说明
 
-当前 CSV 按图像流包含同构字段组。同步记录中的 `color` 和 `depth` 字段分别以 `color_` 和 `depth_` 为前缀；独立记录还会使用 `left_color_`、`right_color_`、`left_ir_` 和 `right_ir_` 等流名称前缀。每组字段定义一致，仅数据来源不同。
+当前 CSV 按图像流包含同构字段组。同步记录中的 `color` 和 `depth` 字段分别以 `color_` 和 `depth_` 为前缀；独立记录还会使用 `left_color_`、`right_color_`、`left_ir_`、`right_ir_` 和 `confidence_` 等流名称前缀。每组字段定义一致，仅数据来源不同。
 
 | 字段后缀 | 描述 | 单位/说明 |
 | --- | --- | --- |
