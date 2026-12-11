@@ -22,6 +22,8 @@
 *   `/camera/right_color/image_raw`
     *   右彩色流的 ROS 图像数据。
 
+左右彩色流分别使用 `left_color` 和 `right_color` 下的 `camera_info` 和 `metadata` 话题，后者取决于设备支持。当输入为 `RAW10`（`RW10`）时，ROS 图像使用 `mono8` 编码。P257G 使用 RAW10 时，请关闭软件对齐和彩色点云。
+
 *   `/camera/depth/image_raw`
     *   深度流的原始图像数据。
     *   当 `depth_colorizer_mode` 为 `none` 时保持原始深度编码；`gray` 会将发布编码改为 `mono8`，`jet` 和 `jet_inv` 会改为 `rgb8`。
@@ -32,9 +34,10 @@
 *   `/camera/depth/image_unaligned`
     *   软件对齐前的深度图像。
     *   **条件：** 仅在 `depth_registration` 为 `true`、`align_mode` 为 `SW` 且对齐目标为 `COLOR`（SW D2C）时发布；SW C2D 和硬件对齐时不发布。
+*   `/camera/disparity/image_raw`
+    *   支持原始视差输出的设备在 `disparity_to_depth_mode:=disable` 时，通过该话题发布 `16UC1` 原始视差。距离深度使用 `/camera/depth/image_raw`。原始视差模式会关闭图像对齐和点云输出。视差模式下，相机信息和可用的元数据分别发布到 `disparity/camera_info` 和 `disparity/metadata`。
 *   `/camera/confidence/image_raw`
-    *   `EnhancedDepthFilter` 生成的置信度图像，根据置信度帧格式编码为 `mono8` 或 `mono16`。
-    *   **条件：** 增强深度滤波成功且该话题有订阅者时发布。
+    *   发布设备原生或 `EnhancedDepthFilter` 生成的置信度图像。原生输出需要同时启用深度和 `enable_confidence`，P257G 的原生输出为 `mono8`。增强深度置信度根据帧格式编码为 `mono8` 或 `mono16`。该话题有订阅者时发布图像。
 *   `/camera/ir/image_raw`
     *   红外（IR）流的原始图像数据。
 *   `/camera/ir/camera_info`
@@ -59,7 +62,7 @@
     *   **条件：** 仅在 `enable_point_cloud` 为 `true` 时发布。
 
 *   `/camera/depth_registered/points`
-    *   彩色点云数据，其中深度点配准到彩色图像帧。
+    *   融合深度与彩色的 XYZRGB 点云。默认坐标系由对齐目标决定，D2C 使用彩色光学坐标系，C2D 使用深度光学坐标系。
     *   **条件：** 仅在 `enable_colored_point_cloud` 为 `true` 时发布。
 
 ### IMU话题
@@ -105,6 +108,7 @@
 *   `/camera/device_status`
     *   报告相机设备的当前状态，消息类型为 `orbbec_camera_msgs/msg/DeviceStatus`。
     *   消息包含设备在线状态、连接类型和标定状态，以及 `streams` 数组。每个元素包含 `topic_name`、`has_subscribers`、`publish_rate_hz` 和 `delay_ms_avg`；状态发布频率为 1 Hz。
+    *   启用原生置信度或增强深度置信度后，可在 `streams` 中查看 `confidence/image_raw` 的订阅状态、发布帧率和平均延迟。
 
 *   `/camera/depth_filters/status`
     *   报告深度传感器后处理滤波器的结构化状态，类型为 `orbbec_camera_msgs/msg/DepthFiltersStatus`。
